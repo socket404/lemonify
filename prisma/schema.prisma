@@ -1,0 +1,100 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model TwentyFourSeven {
+  id           Int      @id @default(autoincrement())
+  guildId      String   @unique
+  isEnabled    Boolean? @default(false)
+  voiceChannel String?
+  textChannel  String?
+}
+
+model Badge {
+  id        String   @id
+  name      String?
+  emoji     String?
+  createdAt String?
+}
+
+model Ban {
+  id        Int       @id @default(autoincrement())
+  userId    String    @unique
+  isBanned  Boolean   @default(false)
+  bannedBy  String?
+  bannedAt  DateTime?
+}
+
+model Blacklist {
+  id        Int      @id @default(autoincrement())
+  userId    String   @unique
+  reason    String?
+}
+
+
+
+model Prefix {
+  id        Int      @id @default(autoincrement())
+  guildId   String   @unique
+  prefix    String?
+  oldPrefix String?
+}
+
+
+model User {
+  id              String   @id @unique
+  commandsUsed    Int      @default(0)
+  songsPlayed     Int      @default(0)
+  playtime        BigInt   @default(0)
+  listeningStreak Int      @default(0)
+  lastPlayed      DateTime?
+  badges          String[] @default([])
+}
+
+
+model BugReport {
+  id              Int      @id @default(autoincrement())
+  bugId           String   @unique // e.g., "BUG-1"
+  description     String
+  status          String   // e.g., "OPEN", "IN_PROGRESS", "FIXED", "CLOSED", "REJECTED"
+  userId          String   // Reporter's user ID
+  userTag         String   // Reporter's username/tag
+  guildId         String   // Guild where reported
+  guildName       String   // Guild name
+  channelId       String   // Channel where reported
+  channelName     String   // Channel name
+  webhookMsgId    String?  // Message ID of the sent webhook to allow editing later
+  rejectionReason String?  // Reason if status is REJECTED
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model UserHistory {
+  id        Int      @id @default(autoincrement())
+  userId    String   // Discord User ID
+  trackName String   // Title of the track
+  trackUrl  String   // URL of the track
+  author    String?  // Artist/Author of the track
+  duration  BigInt   // Track length in ms
+  playedAt  DateTime @default(now())
+}
+
+model FavoriteSong {
+  id         Int      @id @default(autoincrement())
+  userId     String   // Discord User ID
+  identifier String   // Lavalink unique track identifier
+  title      String
+  author     String?
+  uri        String
+  thumbnail  String?
+  length     BigInt
+  source     String?  // e.g., "youtube", "spotify"
+  createdAt  DateTime @default(now())
+
+  @@unique([userId, identifier])
+}

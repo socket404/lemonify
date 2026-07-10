@@ -1,0 +1,44 @@
+# Dependency directories
+node_modules/
+jspm_packages/
+web_modules/
+
+# Build and compilation outputs
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# Keep environment variables out of version control
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Lavalink folder & files
+/lavalink/
+Lavalink.jar
+application.yml
+*.log
+logs/
+
+# Prisma
+/src/generated/prisma
+/prisma/migrations/
+*.db
+*.db-journal
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+desktop.ini
